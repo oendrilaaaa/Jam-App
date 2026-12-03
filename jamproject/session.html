@@ -1,0 +1,458 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jam Session</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #17121f;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: #29183d;
+      padding: clamp(24px, 5vw, 40px);
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .welcome h2 {
+      font-size: clamp(20px, 4vw, 25px);
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: #c5b5d5;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    #sessioncode {
+      color: #d5a8ff;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Rotating Vinyl */
+
+    .vinyl-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: clamp(30px, 6vw, 45px) 0;
+    }
+
+    .vinyl {
+      width: clamp(150px, 45vw, 220px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        #25212b 0px,
+        #25212b 2px,
+        #35303c 3px,
+        #25212b 4px
+      );
+      border: 5px solid #302638;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: rotateVinyl 5s linear infinite;
+    }
+
+    .vinyl-label {
+      width: 39%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a879d6, #59317e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .vinyl-hole {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #17121f;
+      border-radius: 50%;
+      border: 2px solid #c49ae9;
+    }
+
+    @keyframes rotateVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    audio {
+      width: 100%;
+      margin-bottom: 25px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #4a365c;
+      margin: 30px 0;
+    }
+
+    /* Search Form */
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #e1d5ed;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #624879;
+      border-radius: 8px;
+      background: #1d1428;
+      color: white;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 15px;
+    }
+
+    input:focus {
+      border-color: #b17add;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #9862c5;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #b17add;
+    }
+
+    .search-btn {
+      width: 100%;
+    }
+
+    /* Search Results */
+
+    .search-results {
+      display: none;
+      margin-top: 30px;
+      text-align: left;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .results-header h3 {
+      font-size: 19px;
+      color: white;
+    }
+
+    .results-header span {
+      color: #d5a8ff;
+      font-size: 12px;
+      background: #49345f;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Individual Song Card */
+
+    .song-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(110deg, #241831, #30203f);
+      border: 1px solid #49345f;
+      border-radius: 12px;
+      min-width: 0;
+      transition: all 0.25s ease;
+    }
+
+    .song-item:hover {
+      background: #38234d;
+      border-color: #a879d6;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Song Information */
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .song-info h4 {
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .song-info p {
+      color: #b9a8c9;
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Play Button */
+
+    .song-item button {
+      padding: 9px 17px;
+      min-height: 36px;
+      border-radius: 20px;
+      background: #9862c5;
+      color: white;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .song-item button:hover {
+      background: #b17add;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Friends Section */
+
+    .friends-section {
+      margin-top: 25px;
+    }
+
+    .friends-section h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .friends-section p {
+      color: #c5b5d5;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .friend-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .friend-buttons button {
+      flex: 1;
+    }
+
+    .add-friends {
+      background: #49345f;
+    }
+
+    .add-friends:hover {
+      background: #624879;
+    }
+
+    /* Mobile Layout */
+
+    @media (max-width: 480px) {
+      body {
+        align-items: flex-start;
+        padding: 20px 12px;
+      }
+
+      .container {
+        border-radius: 16px;
+        padding: 28px 20px;
+      }
+
+      .friend-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .friend-buttons button {
+        width: 100%;
+        flex: none;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .song-item {
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .song-info h4 {
+        font-size: 13px;
+      }
+
+      .song-item button {
+        padding: 8px 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vinyl {
+        animation: none;
+      }
+
+      button {
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>♪ Jam Session</h1>
+
+    <div class="welcome">
+      <h2>Good music. Good company.</h2>
+      <p>Your shared space for listening together.</p>
+      <p>Session Code: <span id="sessioncode"></span></p>
+    </div>
+
+    <div class="vinyl-container">
+      <div class="vinyl">
+        <div class="vinyl-label">
+          <span>JAM</span>
+          <div class="vinyl-hole"></div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="player" controls></audio>
+
+    <form id="searchform">
+
+      <label for="site-search">Search for your music</label>
+
+      <input
+        type="search"
+        id="site-search"
+        name="search"
+        placeholder="Search songs or artists..."
+        required
+      />
+
+      <button type="submit" class="search-btn">Search</button>
+
+    </form>
+
+    <!-- Search Results -->
+
+    <div class="search-results" id="search-results">
+
+      <div class="results-header">
+        <h3>Search Results</h3>
+        <span>Top 10 Songs</span>
+      </div>
+
+      <div class="song-list" id="song-list">
+        <!-- JavaScript inserts songs here -->
+      </div>
+
+    </div>
+
+    <hr />
+
+    <!-- Friends Section -->
+
+    <div class="friends-section">
+
+      <h3>Bring your friends along</h3>
+      <p>Share your session and listen together.</p>
+
+      <div class="friend-buttons">
+
+        <button type="button" class="share-code">
+          Share Code
+        </button>
+
+        <button type="button" class="add-friends">
+          Add Friends
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js" type="module"></script>
+
+</body>
+</html>

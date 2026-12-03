@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #141225, #292044);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b9b3ce;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 15px;
+            background: #9b72f2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover {
+            background: #8053df;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #9189a8;
+            margin: 25px 0;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        form {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #ded9eb;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #51466c;
+            border-radius: 10px;
+            background: #211b35;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            border-color: #9b72f2;
+        }
+
+        input::placeholder {
+            color: #817995;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            color: #c4aaff;
+            border: 1px solid #9b72f2;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #9b72f2;
+            color: white;
+        }
+    </style>
+    <script src="script.js" type="module"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🎵</div>
+
+        <h1>Jam Together</h1>
+        <p class="subtitle">Create a session or join your friends and make some music.</p>
+
+        <button class="start-btn" type="button" id="startjam">
+            + Start a Jamming Session
+        </button>
+
+        <div class="divider">OR</div>
+
+        <form id="joinform">
+            <label for="joiningcode">Join an existing session</label>
+
+            <input
+                type="number"
+                id="joiningcode"
+                name="joiningcode"
+                placeholder="Enter your session code"
+                required
+            >
+
+            <button class="submit-btn" type="submit" id="join">
+                Join Session →
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>
